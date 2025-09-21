@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Insidescape Interiors & Decor</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Premium interior design, modular furniture, decor shop & inspiration gallery.">
+  <meta name="keywords" content="interior design, home decor, modular furniture, portfolio, shop, calculator">
+  <meta name="robots" content="index, follow">
+  <link href="https://fonts.googleapis.com/css?family=Poppins:400,600,700|Lato:400,700|Montserrat:400,600" rel="stylesheet">
+  <style>
+    :root{
+      --prime: #254D4C;
+      --accent: #BC9340;
+      --light: #F4F6F7;
+      --grey: #333;
+      --shadow: 0 2px 14px rgba(37,77,76,0.08);
+    }
+    *{box-sizing:border-box;}
+    body{margin:0;font-family:'Montserrat', 'Poppins', 'Lato',sans-serif; background:var(--light);}
+    header{background:#fff; position:sticky;top:0;z-index:99;box-shadow:var(--shadow);}
+    nav{display:flex;justify-content:space-between;align-items:center;padding:0 32px;}
+    nav ul{list-style:none;display:flex;gap:32px;margin:0;padding:0;}
+    nav ul li{position:relative;}
+    nav ul li a{text-decoration:none;color:var(--prime);font-weight:600;padding:18px 10px;display:block;}
+    nav ul li a:hover{color:var(--accent);}
+    .cta-nav{background:var(--accent);color:#fff;border-radius:20px;padding:10px 24px; margin-left:32px;}
+    .logo{height:44px;}
+    .hero{background:url('banner.jpg') center/cover no-repeat; min-height:420px; display:flex; align-items:center; justify-content:center; text-align:center; color:#fff; position:relative;}
+    .hero:after{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(37,77,76,0.45);}
+    .hero-content{position:relative;z-index:1;}
+    .hero h1{font-size:2.4rem;font-weight:800;line-height:1.2;margin-bottom:12px;}
+    .hero p{font-size:1.15rem;font-weight:500;}
+    .hero .cta{background:var(--accent);color:#fff;border-radius:24px;padding:16px 38px;font-weight:700;margin-top:28px;font-size:1.25rem;box-shadow:var(--shadow);}
+    section{margin:40px auto;max-width:1100px;padding:0 16px;}
+    h2{font-size:2rem;color:var(--prime);margin-bottom:26px;}
+    .services,.shop-preview,.gallery,.portfolio,.testimonials,.blog{margin-bottom:40px;}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:30px;}
+    .card{background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:26px;text-align:center;}
+    .card img{width:55px;height:55px;object-fit:cover;margin-bottom:14px;}
+    .shop-preview .card{padding:18px 10px;}
+    .gallery-filters{display:flex;gap:15px;margin-bottom:22px;}
+    .filter-btn{background:var(--prime);color:#fff;padding:5px 22px;border-radius:17px;font-weight:700;border:none;cursor:pointer;}
+    .filter-btn.active{background:var(--accent);}
+    .gallery-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px;}
+    .gallery-card{background:#fff;border-radius:12px;box-shadow:var(--shadow);overflow:hidden;}
+    .gallery-card img{width:100%;display:block;height:140px;object-fit:cover;}
+    .gallery-card .caption{padding:14px;font-weight:600;}
+    .calculator-box{background:#fff;box-shadow:var(--shadow);border-radius:16px;padding:32px;max-width:480px;margin:0 auto;}
+    .calculator-box input,.calculator-box select{width:100%;margin-bottom:12px;padding:10px;border-radius:10px;border:1px solid #bbb;}
+    .calculator-result{background:#e8f0f4;color:#254D4C;padding:14px;font-weight:600;border-radius:10px;margin-top:8px;}
+    .usps-list{display:flex;flex-wrap:wrap;gap:23px;margin:18px 0;}
+    .usps-list li{background:#e9e3d7;border-radius:12px;padding:12px 13px;font-weight:700;min-width:140px;color:var(--accent);}
+    .testimonials-slider{display:flex;gap:32px;overflow-x:auto;}
+    .testimonial-card{background:#ecfffa;border-radius:13px;padding:22px;min-width:220px;}
+    .testimonial-photo{width:50px;height:50px;object-fit:cover;border-radius:50%;margin-bottom:10px;}
+    .process-steps{display:flex;gap:18px;}
+    .process-card{background:#e6f9f3;padding:14px 8px;border-radius:10px;text-align:center;flex:1;}
+    .portfolio-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px;}
+    .portfolio-card{background:#fff;border-radius:10px;box-shadow:var(--shadow);overflow:hidden;}
+    .portfolio-card img{width:100%;height:110px;object-fit:cover;}
+    .portfolio-card .caption{padding:10px;}
+    .blog-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+    .blog-card{background:#ede7f6;padding:16px;border-radius:11px;}
+    form{display:flex;flex-direction:column;gap:15px;background:#fff;border-radius:15px;padding:26px;box-shadow:var(--shadow);}
+    input,select,textarea{border-radius:8px;border:1px solid #d6dadb;padding:12px;font-size:1rem;}
+    button{padding:14px;border:none;border-radius:20px;background:var(--prime);color:#fff;font-size:1.13rem;font-weight:600;}
+    .whatsapp-btn{display:inline-block;margin-top:14px;background:#25D366;color:#fff;padding:11px 26px;border-radius:20px;font-weight:700;text-decoration:none;}
+    .store-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;}
+    .store-card{background:#fefde7;border-radius:10px;padding:13px;margin-bottom:8px;}
+    .footer{background:var(--prime);color:#fff;padding:32px 0;text-align:center;}
+    .footer-links a{color:#fff;margin:0 10px;text-decoration:none;}
+    .back-to-top{position:fixed;bottom:30px;right:30px;background:var(--accent);color:#fff;padding:10px 20px;border-radius:30px;font-size:1.2rem;cursor:pointer;display:none;z-index:999;}
+    @media(max-width:700px){
+      nav{flex-direction:column;gap:12px;}
+      .gallery-list,.portfolio-list,.blog-list{grid-template-columns:1fr;}
+      section{padding:0 6px;}
+      .process-steps,.testimonials-slider,.usps-list{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <nav>
+    <img src="logo.png" class="logo" alt="Logo">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#inspiration">Gallery</a></li>
+      <li><a href="#calc">Calculators</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#stores">Locations</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="cta-nav">Get Free Quote</a>
+  </nav>
+</header>
+<div id="home" class="hero">
+  <div class="hero-content">
+    <h1>Transform Your Dream Home With Insidescape Interiors</h1>
+    <p>Premium Interiors, Furniture, Decor & Smart Solutions</p>
+    <a href="#contact" class="cta">Book Free Consultation</a>
+  </div>
+</div>
+
+<section id="services" class="services">
+  <h2>Our Services</h2>
+  <div class="grid">
+    <div class="card"><img src="icon-kitchen.png"><div>Modular Kitchen</div></div>
+    <div class="card"><img src="icon-wardrobe.png"><div>Wardrobes & Storage</div></div>
+    <div class="card"><img src="icon-fullhome.png"><div>Full Home Interiors</div></div>
+    <div class="card"><img src="icon-luxury.png"><div>Luxury Interiors</div></div>
+    <div class="card"><img src="icon-renovate.png"><div>Renovations</div></div>
+  </div>
+</section>
+
+<section id="shop" class="shop-preview">
+  <h2>Shop Furniture & Decor</h2>
+  <div class="grid">
+    <div class="card"><img src="prod1.jpg"><div>Sofa, Couch</div></div>
+    <div class="card"><img src="prod2.jpg"><div>Designer Chair</div></div>
+    <div class="card"><img src="prod3.jpg"><div>Wall Art</div></div>
+    <div class="card"><img src="prod4.jpg"><div>Lamp & Lights</div></div>
+    <div class="card"><img src="prod5.jpg"><div>Bed Linen</div></div>
+  </div>
+</section>
+
+<section id="inspiration" class="gallery">
+  <h2>Gallery / Inspiration</h2>
+  <div class="gallery-filters">
+    <button class="filter-btn active" onclick="filterGallery('all')">All</button>
+    <button class="filter-btn" onclick="filterGallery('bedroom')">Bedroom</button>
+    <button class="filter-btn" onclick="filterGallery('living')">Living Room</button>
+    <button class="filter-btn" onclick="filterGallery('kitchen')">Kitchen</button>
+    <button class="filter-btn" onclick="filterGallery('balcony')">Balcony</button>
+  </div>
+  <div class="gallery-list" id="galleryList">
+    <div class="gallery-card" data-cat="living"><img src="gal-lr1.jpg"><div class="caption">Modern Living Room</div></div>
+    <div class="gallery-card" data-cat="bedroom"><img src="gal-br1.jpg"><div class="caption">Cozy Bedroom</div></div>
+    <div class="gallery-card" data-cat="kitchen"><img src="gal-kit1.jpg"><div class="caption">Sleek Kitchen</div></div>
+    <div class="gallery-card" data-cat="balcony"><img src="gal-bal1.jpg"><div class="caption">Balcony Retreat</div></div>
+    <div class="gallery-card" data-cat="living"><img src="gal-lr2.jpg"><div class="caption">Luxury Living Lounge</div></div>
+    <!-- Add more -->
+  </div>
+</section>
+
+<section id="calc" class="calculator">
+  <h2>Price Calculators</h2>
+  <div class="calculator-box">
+    <label>Type:</label>
+    <select id="calcType">
+      <option value="home">Home Interiors</option>
+      <option value="kitchen">Kitchen</option>
+      <option value="wardrobe">Wardrobe</option>
+    </select>
+    <div id="calcFields"></div>
+    <button onclick="calcPrice()">Calculate</button>
+    <div id="calcResult" class="calculator-result"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Why Choose Us</h2>
+  <ul class="usps-list">
+    <li>Warranty on all services</li>
+    <li>25+ Cities</li>
+    <li>Quality Checks</li>
+    <li>Move-in Guarantee</li>
+    <li>1500+ Happy Customers</li>
+    <li>Certified Designers</li>
+    <li>Live Order Tracking</li>
+  </ul>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <h2>Client Testimonials</h2>
+  <div class="testimonials-slider">
+    <div class="testimonial-card"><img src="client1.jpg" class="testimonial-photo"><div>“Outstanding work & very professional. Highly recommend!”</div><div>⭐⭐⭐⭐⭐</div></div>
+    <div class="testimonial-card"><img src="client2.jpg" class="testimonial-photo"><div>“Designs matched our vision. Hassle-free experience.”</div><div>⭐⭐⭐⭐⭐</div></div>
+    <!-- Add more -->
+  </div>
+</section>
+
+<section id="portfolio" class="portfolio">
+  <h2>Portfolio / Homes Delivered</h2>
+  <div class="portfolio-list">
+    <div class="portfolio-card"><img src="port1.jpg"><div class="caption">Mumbai, Modern Luxe, 1200 sq.ft, ₹12L</div></div>
+    <div class="portfolio-card"><img src="port2.jpg"><div class="caption">Thane, Cozy Chic, 950 sq.ft, ₹7.2L</div></div>
+    <div class="portfolio-card"><img src="port3.jpg"><div class="caption">Kalyan, Compact 2BHK, 720 sq.ft, ₹5.1L</div></div>
+    <!-- Add more -->
+  </div>
+</section>
+
+<section class="blog" id="blog">
+  <h2>Latest Articles</h2>
+  <div class="blog-list">
+    <div class="blog-card"><h3>Vastu for Interiors</h3><p>How Vastu tips bring peace & prosperity to modern homes.</p></div>
+    <div class="blog-card"><h3>Top 2025 Decor Trends</h3><p>What’s hot this year: colors, materials, layouts.</p></div>
+    <div class="blog-card"><h3>Budget Interior Hacks</h3><p>Money-saving ideas without compromising style.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>How It Works</h2>
+  <div class="process-steps">
+    <div class="process-card">1. Consultation</div>
+    <div class="process-card">2. Design Approval</div>
+    <div class="process-card">3. Manufacturing</div>
+    <div class="process-card">4. Installation & Handover</div>
+  </div>
+</section>
+
+<section id="stores">
+  <h2>Experience Centres / Store Locator</h2>
+  <div class="store-list">
+    <div class="store-card"><b>Mumbai Experience Centre</b><br>Address, timings, phone<br><a href="#">View Map</a></div>
+    <div class="store-card"><b>Thane Store</b><br>Address, timings, phone<br><a href="#">View Map</a></div>
+    <div class="store-card"><b>Kalyan Centre</b><br>Address, timings, phone<br><a href="#">View Map</a></div>
+    <!-- Add more -->
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Request Quote / Book Free Consultation</h2>
+  <form id="quoteForm">
+    <input type="text" placeholder="Name" required>
+    <input type="tel" placeholder="Phone" required>
+    <input type="email" placeholder="Email" required>
+    <input type="text" placeholder="City" required>
+    <select>
+      <option>Service Interest</option>
+      <option>Home Interiors</option>
+      <option>Modular Kitchen</option>
+      <option>Wardrobe</option>
+      <option>Furniture Shop</option>
+      <option>Renovation</option>
+    </select>
+    <textarea placeholder="Message"></textarea>
+    <input type="file">
+    <button type="submit">Send Request</button>
+  </form>
+  <a href="https://wa.me/91xxxxxxxxxx" class="whatsapp-btn">Chat on WhatsApp</a>
+</section>
+
+<footer class="footer">
+  <img src="logo.png" style="height:32px;">
+  <div>Insidescape Interiors Pvt. Ltd. | Mumbai, Thane, Kalyan, Panvel, Navi Mumbai, etc.</div>
+  <div>Email: hello@insidescape.com | Phone: +91-XXXXXXXXXX</div>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a> |
+    <a href="#">Return & Warranty</a> |
+    <a href="#">Terms</a> |
+    <a href="#">Careers</a>
+  </div>
+  <div style="margin-top:18px;">© 2025 Insidescape Interiors Pvt. Ltd.</div>
+</footer>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button>
+<script>
+  // Gallery filter JS
+  function filterGallery(cat){
+    let cards = document.querySelectorAll('.gallery-card');
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelector('.filter-btn[onclick*="'+cat+'"]').classList.add('active');
+    cards.forEach(c=>{
+      if(cat=='all'){c.style.display='block';}
+      else c.style.display=c.dataset.cat === cat ? 'block':'none';
+    });
+  }
+  // Price calculator JS
+  function calcPrice(){
+    let type = document.getElementById('calcType').value;
+    let res = '';
+    if(type=='home'){
+      let area = document.getElementById('input-area')?.value || 1000;
+      let style = document.getElementById('input-style')?.value || 'Modern';
+      let price = area*1200 + (style=="Luxury"?area*500:0);
+      res = `Approx Cost: ₹${price.toLocaleString()} (for ${area} sq.ft | ${style})`;
+    }
+    if(type=='kitchen'){
+      let layout = document.getElementById('input-layout')?.value || 'L-shape';
+      let mat = document.getElementById('input-mat')?.value || 'Laminate';
+      let price = (layout=="Island"?180000:98000) + (mat=="Acrylic"?30000:0);
+      res = `Approx Cost: ₹${price.toLocaleString()} (${layout}, ${mat})`;
+    }
+    if(type=='wardrobe'){
+      let doors = document.getElementById('input-doors')?.value || 'Sliding';
+      let mat = document.getElementById('input-matw')?.value || 'Laminate';
+      let price = (doors=="Sliding"?42000:33000) + (mat=="Acrylic"?8000:0);
+      res = `Approx Cost: ₹${price.toLocaleString()} (${doors}, ${mat})`;
+    }
+    document.getElementById('calcResult').innerText=res;
+  }
+  function renderCalcFields(){
+    let type = document.getElementById('calcType').value;
+    let fields='';
+    if(type=='home'){
+      fields=`<input type="number" id="input-area" min="200" max="8000" placeholder="Area (sq.ft)" />
+      <select id="input-style"><option>Modern</option><option>Luxury</option><option>Scandinavian</option></select>`;
+    }
+    if(type=='kitchen'){
+      fields=`<select id="input-layout"><option>L-shape</option><option>U-shape</option><option>Island</option></select>
+      <select id="input-mat"><option>Laminate</option><option>Acrylic</option></select>`;
+    }
+    if(type=='wardrobe'){
+      fields=`<select id="input-doors"><option>Sliding</option><option>Swing</option></select>
+      <select id="input-matw"><option>Laminate</option><option>Acrylic</option></select>`;
+    }
+    document.getElementById('calcFields').innerHTML = fields;
+    document.getElementById('calcResult').innerText='';
+  }
+  document.getElementById('calcType').addEventListener('change',renderCalcFields);
+  renderCalcFields();
+
+  // Back to top
+  window.addEventListener('scroll',function(){
+    let btn=document.getElementById('backToTop');
+    if(window.scrollY>350){btn.style.display='block';}
+    else{btn.style.display='none';}
+  });
+
+  // Simple Form Alert
+  document.getElementById('quoteForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    alert('Thank you! Our team will contact you soon.');
+  });
+</script>
+</body>
+</html>
